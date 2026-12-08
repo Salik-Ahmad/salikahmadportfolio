@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — What I Build, Write &amp; Make</title>
+
+  <!-- Google Fonts: Instrument Serif, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F5F0',
+            vellum: '#EFECE4',
+            ink: '#141413',
+            slateInk: '#4A4945',
+            mutedInk: '#76746E',
+            hairline: 'rgba(20, 20, 19, 0.14)',
+            terracotta: '#8C3B2B',
+            moss: '#2F4838',
+            night: '#111110',
+            nightCard: '#191917',
+            nightVellum: '#22221F',
+            nightInk: '#F2EFE9',
+            nightSlate: '#B4B0A6',
+            nightMuted: '#858178',
+            nightLine: 'rgba(242, 239, 233, 0.14)'
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #F7F5F0;
+      --bg-card: #FCFBF8;
+      --text-ink: #141413;
+      --line-subtle: rgba(20, 20, 19, 0.14);
+      --line-strong: rgba(20, 20, 19, 0.35);
+      --grid-line: rgba(20, 20, 19, 0.045);
+    }
+
+    html.dark {
+      --bg-paper: #111110;
+      --bg-card: #191917;
+      --text-ink: #F2EFE9;
+      --line-subtle: rgba(242, 239, 233, 0.14);
+      --line-strong: rgba(242, 239, 233, 0.36);
+      --grid-line: rgba(242, 239, 233, 0.04);
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .grid-bg {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .work-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.3s ease,
+                  background-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.25);
+    }
+
+    .filter-btn.is-active {
+      background-color: #141413;
+      color: #F7F5F0;
+      border-color: #141413;
+    }
+
+    html.dark .filter-btn.is-active {
+      background-color: #F2EFE9;
+      color: #111110;
+      border-color: #F2EFE9;
+    }
+
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 115, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ink selection:text-paper dark:selection:bg-nightInk dark:selection:text-night">
+
+  <!-- TOP HEADER: PURE PERSONAL ARCHIVE BAR & THEME TOGGLE -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-paper/90 dark:bg-night/90 border-b border-hairline dark:border-nightLine">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="inline-block w-2.5 h-2.5 bg-ink dark:bg-nightInk rotate-45 transition-transform duration-300 group-hover:rotate-90"></span>
+        <span class="font-mono text-xs sm:text-[13px] tracking-[0.14em] uppercase font-medium text-ink dark:text-nightInk">
+          PERSONAL ARCHIVE // WHAT I MAKE
+        </span>
+      </a>
+
+      <nav aria-label="Archive Sections" class="hidden md:flex items-center gap-8 text-sm text-slateInk dark:text-nightSlate">
+        <a href="#works" class="hover:text-ink dark:hover:text-nightInk transition-colors py-1">Selected Works</a>
+        <a href="#notes" class="hover:text-ink dark:hover:text-nightInk transition-colors py-1">How I Think</a>
+        <a href="#index" class="hover:text-ink dark:hover:text-nightInk transition-colors py-1">Index</a>
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="Toggle light and dark theme"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-hairline dark:border-nightLine bg-white/80 dark:bg-nightCard text-xs font-mono text-ink dark:text-nightInk hover:border-ink/40 dark:hover:border-nightInk/40 transition-colors cursor-pointer"
+      >
+        <span id="theme-indicator" class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span id="theme-label">DARK MODE</span>
+      </button>
+    </div>
+
+    <!-- Mobile Section Strip -->
+    <div class="flex md:hidden items-center justify-between px-4 py-2 border-t border-hairline dark:border-nightLine bg-vellum/75 dark:bg-nightVellum/75 text-xs font-mono text-slateInk dark:text-nightSlate overflow-x-auto gap-4">
+      <a href="#works" class="hover:text-ink dark:hover:text-nightInk whitespace-nowrap">01. Selected Works</a>
+      <a href="#notes" class="hover:text-ink dark:hover:text-nightInk whitespace-nowrap">02. How I Think</a>
+      <a href="#index" class="hover:text-ink dark:hover:text-nightInk whitespace-nowrap">03. Index</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO: PURE FIRST-PERSON STATEMENT OF WHAT I BUILD, WRITE & MAKE -->
+    <section class="grid-bg border-b border-hairline dark:border-nightLine">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline dark:border-nightLine bg-white/75 dark:bg-nightCard text-xs font-mono text-slateInk dark:text-nightSlate">
+              <span class="w-1.5 h-1.5 rounded-full bg-moss"></span>
+              <span>FIRST-PERSON WORKBOOK · WEB, WRITING, SOFTWARE &amp; GRIDS</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.35rem] leading-[1.03] tracking-[-0.02em] text-ink dark:text-nightInk">
+              I design quiet websites, write scripts &amp; technical notes, and build small interactive software.
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed text-slateInk dark:text-nightSlate max-w-2xl">
+              This page is a personal record of the layouts, stories, technical docs, software utilities, and
+              grid experiments I make for myself and out of curiosity. Every piece below can be opened and tested
+              directly.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#works"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ink dark:bg-nightInk text-paper dark:text-night text-sm font-medium hover:opacity-90 transition-opacity"
+              >
+                <span>Browse My Works</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#notes"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-hairline dark:border-nightLine bg-white/75 dark:bg-nightCard text-ink dark:text-nightInk text-sm font-medium hover:border-ink/40 dark:hover:border-nightInk/40 transition-colors"
+              >
+                <span>Read How I Think</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Personal Ledger of Mediums I Explore -->
+          <aside class="lg:col-span-4 bg-[#FCFBF8] dark:bg-nightCard border border-hairline dark:border-nightLine rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-hairline dark:border-nightLine pb-3">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-mutedInk dark:text-nightMuted">
+                MEDIUMS I MAKE
+              </span>
+              <span class="font-mono text-[11px] text-terracotta font-medium">
+                04 TRACKS
+              </span>
+            </div>
+
+            <dl class="divide-y divide-hairline dark:divide-nightLine text-sm">
+              <div class="py-3 first:pt-0 flex items-baseline justify-between gap-3">
+                <dt class="font-medium text-ink dark:text-nightInk">Editorial &amp; Spatial Web</dt>
+                <dd class="font-mono text-xs text-mutedInk dark:text-nightMuted text-right">Responsive layouts</dd>
+              </div>
+              <div class="py-3 flex items-baseline justify-between gap-3">
+                <dt class="font-medium text-ink dark:text-nightInk">Scripts &amp; Tech Docs</dt>
+                <dd class="font-mono text-xs text-mutedInk dark:text-nightMuted text-right">Story &amp; specs</dd>
+              </div>
+              <div class="py-3 flex items-baseline justify-between gap-3">
+                <dt class="font-medium text-ink dark:text-nightInk">Interactive Software</dt>
+                <dd class="font-mono text-xs text-mutedInk dark:text-nightMuted text-right">Logic &amp; tools</dd>
+              </div>
+              <div class="py-3 last:pb-0 flex items-baseline justify-between gap-3">
+                <dt class="font-medium text-ink dark:text-nightInk">Grid &amp; Spacing Studies</dt>
+                <dd class="font-mono text-xs text-mutedInk dark:text-nightMuted text-right">Visual rhythm</dd>
+              </div>
+            </dl>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR PERSONAL WORKS WITH FILTER & LIVE INTERACTIVE MODAL -->
+    <section id="works" class="py-16 sm:py-24 border-b border-hairline dark:border-nightLine">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-mutedInk dark:text-nightMuted mb-2">
+              SELECTED WORKS (04)
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl tracking-[-0.02em] text-ink dark:text-nightInk">
+              Things I have built, written &amp; tested
+            </h2>
+          </div>
+
+          <div role="tablist" aria-label="Filter works by medium" class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-filter="all"
+              class="filter-btn is-active px-3.5 py-2 rounded-full border border-hairline dark:border-nightLine text-xs font-mono tracking-tight transition-colors cursor-pointer"
+            >
+              All (04)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="web"
+              class="filter-btn px-3.5 py-2 rounded-full border border-hairline dark:border-nightLine bg-white/75 dark:bg-nightCard text-slateInk dark:text-nightSlate hover:text-ink dark:hover:text-nightInk text-xs font-mono tracking-tight transition-colors cursor-pointer"
+            >
+              Web &amp; Responsive
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="writing"
+              class="filter-btn px-3.5 py-2 rounded-full border border-hairline dark:border-nightLine bg-white/75 dark:bg-nightCard text-slateInk dark:text-nightSlate hover:text-ink dark:hover:text-nightInk text-xs font-mono tracking-tight transition-colors cursor-pointer"
+            >
+              Writing &amp; Scripts
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="software"
+              class="filter-btn px-3.5 py-2 rounded-full border border-hairline dark:border-nightLine bg-white/75 dark:bg-nightCard text-slateInk dark:text-nightSlate hover:text-ink dark:hover:text-nightInk text-xs font-mono tracking-tight transition-colors cursor-pointer"
+            >
+              Software &amp; Tools
+            </button>
+          </div>
+        </div>
+
+        <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+          <!-- 1. ARCHITECTURAL & EDITORIAL WEB CONCEPTS -->
+          <article
+            data-category="web"
+            class="work-card rounded-2xl overflow-hidden flex flex-col justify-between reveal"
+          >
+            <div>
+              <div class="bg-vellum dark:bg-nightVellum border-b border-hairline dark:border-nightLine p-4 sm:p-5">
+                <svg viewBox="0 0 600 280" class="w-full h-48 sm:h-52 rounded-lg border border-hairline bg-[#FCFBF8]" role="img" aria-label="Quiet architectural monograph web layout preview">
+                  <rect x="0" y="0" width="600" height="280" fill="#FCFBF8" />
+                  <line x1="28" y1="36" x2="572" y2="36" stroke="#141413" stroke-opacity="0.16" />
+                  <text x="28" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945" letter-spacing="1.3">01 // ARCHITECTURAL &amp; EDITORIAL WEB CONCEPTS</text>
+                  <text x="454" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#8C3B2B">MONOGRAPH STUDY</text>
+                  <text x="28" y="76" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141413">Quiet Spatial &amp; Monograph Web Layouts</text>
+                  <text x="28" y="98" font-family="Inter, sans-serif" font-size="11" fill="#76746E">I experiment with unhurried type scale, generous whitespace, and calm responsive proportions.</text>
+                  <rect x="28" y="116" width="356" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.22" />
+                  <line x1="54" y1="228" x2="356" y2="228" stroke="#141413" stroke-width="1.2" />
+                  <rect x="78" y="144" width="92" height="84" fill="none" stroke="#141413" stroke-width="1.2" />
+                  <rect x="192" y="164" width="124" height="64" fill="none" stroke="#8C3B2B" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <rect x="400" y="116" width="172" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.16" />
+                  <text x="416" y="140" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8C3B2B">SPATIAL NOTES</text>
+                  <text x="416" y="164" font-family="Inter, sans-serif" font-size="11" fill="#141413">• Room to breathe</text>
+                  <text x="416" y="186" font-family="Inter, sans-serif" font-size="11" fill="#4A4945">• Clear hierarchy</text>
+                  <text x="416" y="208" font-family="Inter, sans-serif" font-size="11" fill="#4A4945">• Fluid breakpoints</text>
+                </svg>
+              </div>
+
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium">
+                    01 · WEB &amp; RESPONSIVE
+                  </span>
+                  <span class="font-mono text-[11px] text-mutedInk dark:text-nightMuted">MONOGRAPH / SPATIAL</span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink dark:text-nightInk leading-snug">
+                  Architectural &amp; Editorial Web Concepts
+                </h3>
+
+                <p class="text-sm text-slateInk dark:text-nightSlate mt-2.5 leading-relaxed">
+                  I build quiet spatial and monograph-inspired web concepts to study how type, margin, and
+                  viewport width shape the mood of reading a page.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Quiet Web Layout</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Responsive</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Monograph</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-hairline/60 dark:border-nightLine/60">
+              <span class="text-xs font-mono text-mutedInk dark:text-nightMuted">Live Layout Study</span>
+              <button
+                type="button"
+                data-open-modal="arch-web"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink dark:text-nightInk hover:text-terracotta transition-colors cursor-pointer py-1.5"
+              >
+                <span>Open &amp; Test</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. SCRIPTWRITING, STORYTELLING & TECHNICAL DOCS -->
+          <article
+            data-category="writing"
+            class="work-card rounded-2xl overflow-hidden flex flex-col justify-between reveal"
+          >
+            <div>
+              <div class="bg-vellum dark:bg-nightVellum border-b border-hairline dark:border-nightLine p-4 sm:p-5">
+                <svg viewBox="0 0 600 280" class="w-full h-48 sm:h-52 rounded-lg border border-hairline bg-[#FCFBF8]" role="img" aria-label="Scriptwriting storytelling and technical documentation preview">
+                  <rect x="0" y="0" width="600" height="280" fill="#FCFBF8" />
+                  <line x1="28" y1="36" x2="572" y2="36" stroke="#141413" stroke-opacity="0.16" />
+                  <text x="28" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945" letter-spacing="1.3">02 // SCRIPTWRITING, STORYTELLING &amp; TECHNICAL DOCS</text>
+                  <text x="462" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#2F4838">TEXT &amp; NOTES</text>
+                  <text x="28" y="76" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141413">Scene Scripts, Stories &amp; Technical Notes</text>
+                  <text x="28" y="98" font-family="Inter, sans-serif" font-size="11" fill="#76746E">Short scripts, narrative fragments, and plain-language technical documentation I write.</text>
+                  <rect x="28" y="116" width="266" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.18" />
+                  <text x="42" y="138" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8C3B2B">SCRIPT &amp; STORY</text>
+                  <text x="42" y="162" font-family="Inter, sans-serif" font-size="11.5" fill="#141413">Pacing spoken lines, pauses,</text>
+                  <text x="42" y="180" font-family="Inter, sans-serif" font-size="11.5" fill="#141413">and small narrative arcs that</text>
+                  <text x="42" y="198" font-family="Inter, sans-serif" font-size="11.5" fill="#4A4945">stay grounded and direct.</text>
+                  <rect x="306" y="116" width="266" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.18" />
+                  <text x="320" y="138" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2F4838">TECHNICAL DOCS</text>
+                  <text x="320" y="162" font-family="Inter, sans-serif" font-size="11" fill="#141413">Clear step-by-step specs,</text>
+                  <text x="320" y="180" font-family="Inter, sans-serif" font-size="11" fill="#4A4945">edge cases, and clean structure</text>
+                  <text x="320" y="198" font-family="Inter, sans-serif" font-size="11" fill="#4A4945">for tools and systems.</text>
+                </svg>
+              </div>
+
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium">
+                    02 · WRITING &amp; SCRIPTS
+                  </span>
+                  <span class="font-mono text-[11px] text-mutedInk dark:text-nightMuted">SCRIPTS / DOCS</span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink dark:text-nightInk leading-snug">
+                  Scriptwriting, Storytelling &amp; Technical Docs
+                </h3>
+
+                <p class="text-sm text-slateInk dark:text-nightSlate mt-2.5 leading-relaxed">
+                  I write short spoken scripts, narrative pieces, and structured technical documentation to turn
+                  raw thoughts and system rules into readable text.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Scriptwriting</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Storytelling</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Technical Docs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-hairline/60 dark:border-nightLine/60">
+              <span class="text-xs font-mono text-mutedInk dark:text-nightMuted">Readable Preview</span>
+              <button
+                type="button"
+                data-open-modal="writing-docs"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink dark:text-nightInk hover:text-terracotta transition-colors cursor-pointer py-1.5"
+              >
+                <span>Read Preview</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. INTERACTIVE & SOFTWARE BUILDS -->
+          <article
+            data-category="software"
+            class="work-card rounded-2xl overflow-hidden flex flex-col justify-between reveal"
+          >
+            <div>
+              <div class="bg-vellum dark:bg-nightVellum border-b border-hairline dark:border-nightLine p-4 sm:p-5">
+                <svg viewBox="0 0 600 280" class="w-full h-48 sm:h-52 rounded-lg border border-hairline bg-[#FCFBF8]" role="img" aria-label="Interactive software risk and logic checker preview">
+                  <rect x="0" y="0" width="600" height="280" fill="#FCFBF8" />
+                  <line x1="28" y1="36" x2="572" y2="36" stroke="#141413" stroke-opacity="0.16" />
+                  <text x="28" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945" letter-spacing="1.3">03 // INTERACTIVE &amp; SOFTWARE BUILDS</text>
+                  <text x="450" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#2F4838">LOGIC CHECKER</text>
+                  <text x="28" y="76" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141413">Interactive Risk &amp; Logic Checker</text>
+                  <text x="28" y="98" font-family="Inter, sans-serif" font-size="11" fill="#76746E">Small front-end tools I build to test thresholds, trade-offs, and live state rules.</text>
+                  <rect x="28" y="116" width="276" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.18" />
+                  <text x="44" y="140" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4945">STATE VARIABLES</text>
+                  <text x="44" y="166" font-family="Inter, sans-serif" font-size="11" fill="#141413">Complexity vs. Constraint</text>
+                  <line x1="44" y1="182" x2="284" y2="182" stroke="#141413" stroke-opacity="0.2" stroke-width="3" />
+                  <line x1="44" y1="182" x2="216" y2="182" stroke="#8C3B2B" stroke-width="3" />
+                  <circle cx="216" cy="182" r="5" fill="#141413" />
+                  <text x="44" y="226" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#76746E">RUN LIVE CHECKER IN MODAL</text>
+                  <rect x="320" y="116" width="252" height="140" rx="4" fill="#141413" />
+                  <text x="338" y="144" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#EFECE4" fill-opacity="0.7">RISK INDEX</text>
+                  <text x="338" y="188" font-family="Instrument Serif, Georgia, serif" font-size="44" fill="#F7F5F0">MOD / 38</text>
+                  <text x="338" y="222" font-family="Inter, sans-serif" font-size="10.5" fill="#EFECE4" fill-opacity="0.8">Deterministic client-side logic</text>
+                </svg>
+              </div>
+
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium">
+                    03 · SOFTWARE &amp; TOOLS
+                  </span>
+                  <span class="font-mono text-[11px] text-mutedInk dark:text-nightMuted">SMALL SOFTWARE</span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink dark:text-nightInk leading-snug">
+                  Interactive &amp; Software Builds
+                </h3>
+
+                <p class="text-sm text-slateInk dark:text-nightSlate mt-2.5 leading-relaxed">
+                  I build small interactive utilities and state checkers to explore how rules, sliders, and edge
+                  cases behave in real time.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Software Logic</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Risk Checker</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Interactive UI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-hairline/60 dark:border-nightLine/60">
+              <span class="text-xs font-mono text-mutedInk dark:text-nightMuted">Interactive Risk Checker</span>
+              <button
+                type="button"
+                data-open-modal="software-logic"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink dark:text-nightInk hover:text-terracotta transition-colors cursor-pointer py-1.5"
+              >
+                <span>Run Checker</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. VISUAL GRID & LAYOUT EXPERIMENTS -->
+          <article
+            data-category="web"
+            class="work-card rounded-2xl overflow-hidden flex flex-col justify-between reveal"
+          >
+            <div>
+              <div class="bg-vellum dark:bg-nightVellum border-b border-hairline dark:border-nightLine p-4 sm:p-5">
+                <svg viewBox="0 0 600 280" class="w-full h-48 sm:h-52 rounded-lg border border-hairline bg-[#FCFBF8]" role="img" aria-label="Visual grid and layout spacing experiment preview">
+                  <rect x="0" y="0" width="600" height="280" fill="#FCFBF8" />
+                  <line x1="28" y1="36" x2="572" y2="36" stroke="#141413" stroke-opacity="0.16" />
+                  <text x="28" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4945" letter-spacing="1.3">04 // VISUAL GRID &amp; LAYOUT EXPERIMENTS</text>
+                  <text x="444" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#8C3B2B">SPACING LAB</text>
+                  <text x="28" y="76" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141413">Visual Grid &amp; Layout Experiments</text>
+                  <text x="28" y="98" font-family="Inter, sans-serif" font-size="11" fill="#76746E">Studies in column count, cell padding, and aspect proportions across modular grids.</text>
+                  <rect x="28" y="116" width="170" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.18" />
+                  <rect x="40" y="128" width="146" height="70" fill="#EFECE4" />
+                  <text x="40" y="218" font-family="JetBrains Mono, monospace" font-size="9" fill="#76746E">CELL 01</text>
+                  <text x="40" y="236" font-family="Inter, sans-serif" font-size="11" fill="#141413">Proportion &amp; Gap</text>
+
+                  <rect x="215" y="116" width="170" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.18" />
+                  <rect x="227" y="128" width="146" height="70" fill="#EFECE4" />
+                  <text x="227" y="218" font-family="JetBrains Mono, monospace" font-size="9" fill="#76746E">CELL 02</text>
+                  <text x="227" y="236" font-family="Inter, sans-serif" font-size="11" fill="#141413">Column Rhythm</text>
+
+                  <rect x="402" y="116" width="170" height="140" rx="4" fill="#F7F5F0" stroke="#141413" stroke-opacity="0.18" />
+                  <rect x="414" y="128" width="146" height="70" fill="#EFECE4" />
+                  <text x="414" y="218" font-family="JetBrains Mono, monospace" font-size="9" fill="#76746E">CELL 03</text>
+                  <text x="414" y="236" font-family="Inter, sans-serif" font-size="11" fill="#141413">Edge Balance</text>
+                </svg>
+              </div>
+
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium">
+                    04 · GRID &amp; LAYOUT LAB
+                  </span>
+                  <span class="font-mono text-[11px] text-mutedInk dark:text-nightMuted">LAYOUT / SPACING</span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink dark:text-nightInk leading-snug">
+                  Visual Grid &amp; Layout Experiments
+                </h3>
+
+                <p class="text-sm text-slateInk dark:text-nightSlate mt-2.5 leading-relaxed">
+                  I test modular grids, column counts, and spacing intervals to see how visual density changes
+                  calmness and legibility.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Grid Systems</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Spacing Controls</span>
+                  <span class="px-2.5 py-1 rounded-md bg-vellum dark:bg-nightVellum text-[11px] font-mono text-slateInk dark:text-nightSlate">Layout Lab</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-hairline/60 dark:border-nightLine/60">
+              <span class="text-xs font-mono text-mutedInk dark:text-nightMuted">Live Spacing Controls</span>
+              <button
+                type="button"
+                data-open-modal="grid-lab"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink dark:text-nightInk hover:text-terracotta transition-colors cursor-pointer py-1.5"
+              >
+                <span>Adjust Layout</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW I THINK (PERSONAL NOTES, NOT OFFERINGS) -->
+    <section id="notes" class="py-16 sm:py-24 border-b border-hairline dark:border-nightLine bg-vellum/45 dark:bg-nightVellum/45">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-mutedInk dark:text-nightMuted mb-2">
+            HOW I THINK
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl tracking-[-0.02em] text-ink dark:text-nightInk">
+            Principles behind what I make
+          </h2>
+          <p class="text-sm sm:text-base text-slateInk dark:text-nightSlate mt-3 leading-relaxed">
+            A few personal rules I keep coming back to when writing code, shaping prose, or arranging visual space.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="work-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-terracotta font-medium">NOTE 01 // RESTRAINT</span>
+            <h3 class="font-serif text-2xl text-ink dark:text-nightInk mt-2">Silence creates structure</h3>
+            <p class="text-sm text-slateInk dark:text-nightSlate mt-2 leading-relaxed">
+              I prefer leaving room around type and images rather than filling every pixel with badges, banners, or
+              competing controls.
+            </p>
+          </div>
+
+          <div class="work-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-moss font-medium">NOTE 02 // CLARITY</span>
+            <h3 class="font-serif text-2xl text-ink dark:text-nightInk mt-2">Plain words beat clever fog</h3>
+            <p class="text-sm text-slateInk dark:text-nightSlate mt-2 leading-relaxed">
+              Whether I am writing a scene script, a technical spec, or a label on a button, I try to make the
+              meaning immediate without jargon.
+            </p>
+          </div>
+
+          <div class="work-card rounded-2xl p-6">
+            <span class="font-mono text-xs text-terracotta font-medium">NOTE 03 // BEHAVIOUR</span>
+            <h3 class="font-serif text-2xl text-ink dark:text-nightInk mt-2">Interfaces should respond honestly</h3>
+            <p class="text-sm text-slateInk dark:text-nightSlate mt-2 leading-relaxed">
+              When someone adjusts a control, switches a view, or reads across screen sizes, the layout should
+              adapt predictably and fast.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- QUIET COLOPHON / INDEX FOOTER (NO SALES FORM, NO OFFERINGS, NO RATES) -->
+  <footer id="index" class="bg-paper dark:bg-night border-t border-hairline dark:border-nightLine py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-hairline dark:border-nightLine pb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 bg-ink dark:bg-nightInk rotate-45 inline-block"></span>
+          <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink dark:text-nightInk">
+            COLOPHON // PERSONAL WORK ARCHIVE
+          </span>
+        </div>
+        <div class="font-mono text-xs text-mutedInk dark:text-nightMuted">
+          SET IN INSTRUMENT SERIF, INTER &amp; JETBRAINS MONO
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-slateInk dark:text-nightSlate">
+        <div>
+          <span class="text-mutedInk dark:text-nightMuted block mb-1">01 // WEB</span>
+          <span>Architectural &amp; Editorial Concepts</span>
+        </div>
+        <div>
+          <span class="text-mutedInk dark:text-nightMuted block mb-1">02 // WRITING</span>
+          <span>Scripts, Stories &amp; Tech Docs</span>
+        </div>
+        <div>
+          <span class="text-mutedInk dark:text-nightMuted block mb-1">03 // SOFTWARE</span>
+          <span>Interactive Logic &amp; Risk Checker</span>
+        </div>
+        <div>
+          <span class="text-mutedInk dark:text-nightMuted block mb-1">04 // GRIDS</span>
+          <span>Visual Grid &amp; Spacing Studies</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE INSPECTION MODAL -->
+  <div
+    id="work-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/65 backdrop-blur-xs"
+  >
+    <div class="bg-[#FCFBF8] dark:bg-nightCard text-ink dark:text-nightInk border border-ink/20 dark:border-nightLine rounded-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-hairline dark:border-nightLine flex items-center justify-between gap-4 bg-paper dark:bg-night">
+        <div>
+          <span id="modal-kicker" class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-medium"></span>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl text-ink dark:text-nightInk leading-tight mt-0.5"></h3>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-full border border-hairline dark:border-nightLine flex items-center justify-center text-slateInk dark:text-nightSlate hover:text-ink dark:hover:text-nightInk hover:border-ink transition-colors cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modal-body" class="p-6 overflow-y-auto modal-scroll space-y-5 text-sm text-slateInk dark:text-nightSlate leading-relaxed"></div>
+
+      <div class="px-6 py-4 border-t border-hairline dark:border-nightLine bg-paper dark:bg-night flex items-center justify-between text-xs font-mono text-mutedInk dark:text-nightMuted">
+        <span>PERSONAL WORK LOG</span>
+        <button
+          type="button"
+          id="modal-done-btn"
+          class="px-4 py-2 rounded-full bg-ink dark:bg-nightInk text-paper dark:text-night text-xs font-mono uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Light / Dark theme toggle
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        htmlEl.classList.toggle('dark', isDark);
+        if (themeLabel) {
+          themeLabel.textContent = isDark ? 'LIGHT MODE' : 'DARK MODE';
+        }
+        try {
+          localStorage.setItem('personal-archive-theme', isDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      let initialDark = false;
+      try {
+        const saved = localStorage.getItem('personal-archive-theme');
+        if (saved) {
+          initialDark = saved === 'dark';
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          initialDark = true;
+        }
+      } catch (e) {
+        initialDark = false;
+      }
+      applyTheme(initialDark);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          applyTheme(!htmlEl.classList.contains('dark'));
+        });
+      }
+
+      // Scroll reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Category filtering
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const workCards = document.querySelectorAll('#works-grid article[data-category]');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          workCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            const show = selected === 'all' || cat === selected;
+            card.style.display = show ? '' : 'none';
+            if (show) {
+              requestAnimationFrame(() => card.classList.add('is-visible'));
+            }
+          });
+        });
+      });
+
+      // Interactive modal definitions for all 4 personal works
+      const modal = document.getElementById('work-modal');
+      const modalKicker = document.getElementById('modal-kicker');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+
+      const worksData = {
+        'arch-web': {
+          kicker: '01 · ARCHITECTURAL & EDITORIAL WEB CONCEPTS',
+          title: 'Quiet Spatial & Monograph Web Layouts',
+          render: () => `
+            <p>
+              I build quiet spatial and monograph-style web layouts to test how calm typography, wide outer
+              margins, and restrained section rhythm feel on narrow and wide screens. Switch between two
+              layout studies below:
+            </p>
+            <div class="flex flex-wrap gap-2 border-b border-hairline dark:border-nightLine pb-3">
+              <button type="button" id="web-tab-monograph" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-ink dark:bg-nightInk text-paper dark:text-night cursor-pointer">
+                Study A · Quiet Monograph
+              </button>
+              <button type="button" id="web-tab-spatial" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-vellum dark:bg-nightVellum text-slateInk dark:text-nightSlate border border-hairline dark:border-nightLine cursor-pointer">
+                Study B · Spatial Index
+              </button>
+            </div>
+            <div id="web-study-frame" class="bg-paper dark:bg-night border border-hairline dark:border-nightLine rounded-xl p-5 space-y-3">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-terracotta">MONOGRAPH STUDY // CALM PACING</p>
+              <h4 class="font-serif text-2xl text-ink dark:text-nightInk">“A page should feel like a quiet room with natural light.”</h4>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-nightSlate">
+                In this layout study, I pair a tall serif display line with generous vertical breathing room and
+                low-contrast dividers so long reading does not tire the eye.
+              </p>
+            </div>
+          `
+        },
+        'writing-docs': {
+          kicker: '02 · SCRIPTWRITING, STORYTELLING & TECHNICAL DOCS',
+          title: 'Scene Scripts, Stories & Technical Notes',
+          render: () => `
+            <p>
+              I write short spoken scripts, narrative fragments, and technical notes. Switch tabs to read a
+              spoken script, a short story note, or a technical specification I drafted.
+            </p>
+            <div class="flex flex-wrap gap-2 border-b border-hairline dark:border-nightLine pb-3">
+              <button type="button" id="doc-tab-script" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-ink dark:bg-nightInk text-paper dark:text-night cursor-pointer">
+                Script
+              </button>
+              <button type="button" id="doc-tab-story" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-vellum dark:bg-nightVellum text-slateInk dark:text-nightSlate border border-hairline dark:border-nightLine cursor-pointer">
+                Storytelling
+              </button>
+              <button type="button" id="doc-tab-tech" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-vellum dark:bg-nightVellum text-slateInk dark:text-nightSlate border border-hairline dark:border-nightLine cursor-pointer">
+                Technical Doc
+              </button>
+            </div>
+            <pre id="doc-preview-box" class="bg-paper dark:bg-night border border-hairline dark:border-nightLine rounded-xl p-4 font-mono text-xs leading-relaxed text-ink dark:text-nightInk whitespace-pre-wrap">[SCENE: QUIET DESK — LATE AFTERNOON]
+
+NARRATOR (V.O.)
+Most interfaces shout because they are afraid of being skipped.
+
+NARRATOR (V.O.)
+When you lower the volume, the real structure of the work shows up on its own.
+
+[PAUSE — 2 SECONDS]
+A single line of type, a clear rule, and enough space to think.</pre>
+          `
+        },
+        'software-logic': {
+          kicker: '03 · INTERACTIVE & SOFTWARE BUILDS',
+          title: 'Interactive Risk & Logic Checker',
+          render: () => `
+            <p>
+              This live risk and logic checker calculates a deterministic score from two inputs—scope complexity
+              and tight constraints—so I can inspect how combinations push a build toward low, moderate, or high
+              friction.
+            </p>
+            <div class="bg-paper dark:bg-night border border-hairline dark:border-nightLine rounded-xl p-4 space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <label for="logic-complexity" class="text-slateInk dark:text-nightSlate">System / Logic Complexity</label>
+                  <span id="logic-complexity-val" class="text-ink dark:text-nightInk font-medium">45%</span>
+                </div>
+                <input id="logic-complexity" type="range" min="0" max="100" value="45" class="w-full accent-[#8C3B2B] cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <label for="logic-constraint" class="text-slateInk dark:text-nightSlate">Edge-Case &amp; Constraint Pressure</label>
+                  <span id="logic-constraint-val" class="text-ink dark:text-nightInk font-medium">31%</span>
+                </div>
+                <input id="logic-constraint" type="range" min="0" max="100" value="31" class="w-full accent-[#8C3B2B] cursor-pointer" />
+              </div>
+
+              <div class="bg-ink dark:bg-nightVellum text-paper dark:text-nightInk rounded-xl p-4 flex items-center justify-between gap-4">
+                <div>
+                  <p id="logic-tier" class="font-mono text-[10px] uppercase tracking-wider text-paper/70 dark:text-nightSlate">RISK BAND: MODERATE</p>
+                  <p id="logic-explanation" class="text-xs text-paper/90 dark:text-nightInk mt-1">
+                    Balanced complexity—test boundary states and invalid inputs early.
+                  </p>
+                </div>
+                <div id="logic-score" class="font-serif text-4xl text-paper dark:text-nightInk shrink-0">38</div>
+              </div>
+            </div>
+          `
+        },
+        'grid-lab': {
+          kicker: '04 · VISUAL GRID & LAYOUT EXPERIMENTS',
+          title: 'Visual Grid & Layout Experiments',
+          render: () => `
+            <p>
+              Adjust the column count and gap spacing below to inspect how modular cells shift across a grid.
+            </p>
+            <div class="bg-paper dark:bg-night border border-hairline dark:border-nightLine rounded-xl p-4 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <label for="grid-cols-range" class="text-slateInk dark:text-nightSlate">Columns</label>
+                    <span id="grid-cols-val" class="text-ink dark:text-nightInk font-medium">3 cols</span>
+                  </div>
+                  <input id="grid-cols-range" type="range" min="1" max="4" value="3" class="w-full accent-[#141413] dark:accent-[#F2EFE9] cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <label for="grid-gap-range" class="text-slateInk dark:text-nightSlate">Cell Gap</label>
+                    <span id="grid-gap-val" class="text-ink dark:text-nightInk font-medium">16px</span>
+                  </div>
+                  <input id="grid-gap-range" type="range" min="4" max="32" step="4" value="16" class="w-full accent-[#141413] dark:accent-[#F2EFE9] cursor-pointer" />
+                </div>
+              </div>
+
+              <div id="grid-sandbox" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;" class="pt-1">
+                <div class="p-3 rounded-lg bg-[#FCFBF8] dark:bg-nightCard border border-hairline dark:border-nightLine font-mono text-xs">
+                  <span class="text-terracotta block">CELL 01</span>
+                  <span class="text-ink dark:text-nightInk">Header / Ratio</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#FCFBF8] dark:bg-nightCard border border-hairline dark:border-nightLine font-mono text-xs">
+                  <span class="text-moss block">CELL 02</span>
+                  <span class="text-ink dark:text-nightInk">Body / Measure</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#FCFBF8] dark:bg-nightCard border border-hairline dark:border-nightLine font-mono text-xs">
+                  <span class="text-terracotta block">CELL 03</span>
+                  <span class="text-ink dark:text-nightInk">Margin / Rhythm</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#FCFBF8] dark:bg-nightCard border border-hairline dark:border-nightLine font-mono text-xs">
+                  <span class="text-moss block">CELL 04</span>
+                  <span class="text-ink dark:text-nightInk">Rule / Hairline</span>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      };
+
+      function bindModalInteractions(key) {
+        if (key === 'arch-web') {
+          const tabA = document.getElementById('web-tab-monograph');
+          const tabB = document.getElementById('web-tab-spatial');
+          const frame = document.getElementById('web-study-frame');
+          if (tabA && tabB && frame) {
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-mono bg-ink dark:bg-nightInk text-paper dark:text-night cursor-pointer';
+            const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-mono bg-vellum dark:bg-nightVellum text-slateInk dark:text-nightSlate border border-hairline dark:border-nightLine cursor-pointer';
+            tabA.addEventListener('click', () => {
+              tabA.className = activeCls;
+              tabB.className = idleCls;
+              frame.innerHTML = `
+                <p class="font-mono text-[11px] uppercase tracking-wider text-terracotta">MONOGRAPH STUDY // CALM PACING</p>
+                <h4 class="font-serif text-2xl text-ink dark:text-nightInk">“A page should feel like a quiet room with natural light.”</h4>
+                <p class="text-xs sm:text-sm text-slateInk dark:text-nightSlate">
+                  In this layout study, I pair a tall serif display line with generous vertical breathing room and
+                  low-contrast dividers so long reading does not tire the eye.
+                </p>
+              `;
+            });
+            tabB.addEventListener('click', () => {
+              tabB.className = activeCls;
+              tabA.className = idleCls;
+              frame.innerHTML = `
+                <p class="font-mono text-[11px] uppercase tracking-wider text-moss">SPATIAL STUDY // INDEX ROWS</p>
+                <h4 class="font-serif text-2xl text-ink dark:text-nightInk">Architectural plates arranged as numbered index entries</h4>
+                <p class="text-xs sm:text-sm text-slateInk dark:text-nightSlate">
+                  Instead of crowded card grids, each plate pairs a clean reference code, title, and dimension
+                  note along a single horizontal axis.
+                </p>
+              `;
+            });
+          }
+        }
+
+        if (key === 'writing-docs') {
+          const tScript = document.getElementById('doc-tab-script');
+          const tStory = document.getElementById('doc-tab-story');
+          const tTech = document.getElementById('doc-tab-tech');
+          const box = document.getElementById('doc-preview-box');
+          if (tScript && tStory && tTech && box) {
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-mono bg-ink dark:bg-nightInk text-paper dark:text-night cursor-pointer';
+            const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-mono bg-vellum dark:bg-nightVellum text-slateInk dark:text-nightSlate border border-hairline dark:border-nightLine cursor-pointer';
+
+            function setTab(activeBtn, text) {
+              [tScript, tStory, tTech].forEach((b) => (b.className = idleCls));
+              activeBtn.className = activeCls;
+              box.textContent = text;
+            }
+
+            tScript.addEventListener('click', () => {
+              setTab(
+                tScript,
+                `[SCENE: QUIET DESK — LATE AFTERNOON]\n\nNARRATOR (V.O.)\nMost interfaces shout because they are afraid of being skipped.\n\nNARRATOR (V.O.)\nWhen you lower the volume, the real structure of the work shows up on its own.\n\n[PAUSE — 2 SECONDS]\nA single line of type, a clear rule, and enough space to think.`
+              );
+            });
+
+            tStory.addEventListener('click', () => {
+              setTab(
+                tStory,
+                `FRAGMENT: THE SECOND DRAFT\n\nThe first draft tried to prove how much I knew. Every paragraph carried two extra adjectives and a warning.\n\nThe second draft asked a simpler question: what stays if I cut everything that isn't carrying weight? Half the lines disappeared, and the rest finally held together.`
+              );
+            });
+
+            tTech.addEventListener('click', () => {
+              setTab(
+                tTech,
+                `SPEC: STATE TRANSITION & BOUNDARY CHECK\n--------------------------------------------------\nInput:  score in [0, 100], constraint in [0, 100]\nRule:   weighted = Math.round(score * 0.6 + constraint * 0.4)\nGuard:  clamp outputs to integer bounds so UI never renders NaN.`
+              );
+            });
+          }
+        }
+
+        if (key === 'software-logic') {
+          const cSlider = document.getElementById('logic-complexity');
+          const kSlider = document.getElementById('logic-constraint');
+          const cVal = document.getElementById('logic-complexity-val');
+          const kVal = document.getElementById('logic-constraint-val');
+          const scoreEl = document.getElementById('logic-score');
+          const tierEl = document.getElementById('logic-tier');
+          const expEl = document.getElementById('logic-explanation');
+
+          function updateLogic() {
+            if (!cSlider || !kSlider) return;
+            const comp = Number(cSlider.value);
+            const cons = Number(kSlider.value);
+            const risk = Math.round(comp * 0.6 + cons * 0.4);
+
+            if (cVal) cVal.textContent = comp + '%';
+            if (kVal) kVal.textContent = cons + '%';
+            if (scoreEl) scoreEl.textContent = String(risk);
+
+            if (tierEl && expEl) {
+              if (risk < 35) {
+                tierEl.textContent = 'RISK BAND: LOW';
+                expEl.textContent = 'Light logic and low constraint pressure—easy to verify and maintain.';
+              } else if (risk < 68) {
+                tierEl.textContent = 'RISK BAND: MODERATE';
+                expEl.textContent = 'Balanced complexity—test boundary states and invalid inputs early.';
+              } else {
+                tierEl.textContent = 'RISK BAND: HIGH';
+                expEl.textContent = 'High interaction between complexity and constraints—isolate state transitions carefully.';
+              }
+            }
+          }
+
+          if (cSlider && kSlider) {
+            cSlider.addEventListener('input', updateLogic);
+            kSlider.addEventListener('input', updateLogic);
+          }
+        }
+
+        if (key === 'grid-lab') {
+          const colsRange = document.getElementById('grid-cols-range');
+          const gapRange = document.getElementById('grid-gap-range');
+          const colsVal = document.getElementById('grid-cols-val');
+          const gapVal = document.getElementById('grid-gap-val');
+          const sandbox = document.getElementById('grid-sandbox');
+
+          function updateGrid() {
+            if (!colsRange || !gapRange || !sandbox) return;
+            const cols = Number(colsRange.value);
+            const gap = Number(gapRange.value);
+            if (colsVal) colsVal.textContent = cols + (cols === 1 ? ' col' : ' cols');
+            if (gapVal) gapVal.textContent = gap + 'px';
+            sandbox.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+            sandbox.style.gap = gap + 'px';
+          }
+
+          if (colsRange && gapRange) {
+            colsRange.addEventListener('input', updateGrid);
+            gapRange.addEventListener('input', updateGrid);
+          }
+        }
+      }
+
+      function openModal(key) {
+        const item = worksData[key];
+        if (!item || !modal) return;
+        modalKicker.textContent = item.kicker;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = item.render();
+        bindModalInteractions(key);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
